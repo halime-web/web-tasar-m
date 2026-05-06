@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benim Kitap Dünyam</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand">📚 Benim Kitap Dünyam</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">Hakkımda</a></li>
+<li class="nav-item"><a class="nav-link" href="#stats">İstatistik</a></li>
+<li class="nav-item"><a class="nav-link" href="#books">Kitaplarım</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">İletişim</a></li>
+</ul>
+
+<button onclick="toggleDark()" class="btn btn-sm btn-dark ms-3">🌙</button>
+</div>
+</div>
+</nav>
+
+<!-- SLIDER -->
+<div id="carouselExample" class="carousel slide mt-5" data-bs-ride="carousel">
+
+<div class="carousel-indicators">
+<button data-bs-target="#carouselExample" data-bs-slide-to="0" class="active"></button>
+<button data-bs-target="#carouselExample" data-bs-slide-to="1"></button>
+<button data-bs-target="#carouselExample" data-bs-slide-to="2"></button>
+</div>
+
+<div class="carousel-inner">
+   
+<div class="carousel-item active">
+<img src="images4mayıs/yeni5.jpg" class="d-block w-100">
+</div>
+<div class="carousel-item">
+<img src="images4mayıs/indir5.jpg" class="d-block w-100">
+</div>
+<div class="carousel-item">
+<img src="images4mayıs/images6.jpg" class="d-block w-100">
+</div>
+</div>
+
+<button class="carousel-control-prev" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- HAKKIMDA -->
+<section id="about" class="container py-5 reveal">
+<div class="row align-items-center">
+<div class="col-md-5">
+<img src="images4mayıs/img6.jpg" class="img-fluid rounded">
+</div>
+<div class="col-md-7">
+<h2>Hakkımda</h2>
+<p>Frontend geliştirme alanında kendimi geliştiren bir öğrenciyim. Kitap okumayı seviyorum.
+    “Kitapsız bir ev, penceresiz bir oda gibidir.” – Heinrich Mann <br>
+    "Her kitap yeni günlere açılan bir kapıdır." – Halime Tunceli
+</p>
+</div>
+</div>
+</section>
+
+<!-- SAYAC -->
+<section class="container text-center py-5 reveal">
+<h2>Okuduğum Kitap Sayısı</h2>
+<h1 id="counter">0</h1>
+</section>
+
+<!-- İSTATİSTİK -->
+<section id="stats" class="container py-5 reveal">
+<h2 class="text-center">Okuma İstatistiklerim</h2>
+
+<p>Yıllık Hedef</p>
+<div class="progress mb-3">
+<div class="progress-bar" style="width:70%">70%</div>
+</div>
+
+<p>Okunan Kitap</p>
+<div class="progress mb-3">
+<div class="progress-bar" style="width:80%">80%</div>
+</div>
+</section>
+
+<!-- KİTAPLAR -->
+<section id="books" class="container py-5 reveal">
+<h2 class="text-center mb-4">Kitaplarım</h2>
+
+<div class="text-center mb-4">
+<button class="btn btn-dark m-1" onclick="filterBooks('all')">Tümü</button>
+<button class="btn btn-dark m-1" onclick="filterBooks('klasik')">Klasikler</button>
+<button class="btn btn-dark m-1" onclick="filterBooks('modern')">Modern</button>
+</div>
+
+<div class="row" id="bookList">
+
+<div class="col-md-4 book klasik">
+<div class="card book-card">
+<img src="images4mayıs/img1.jpg" class="card-img-top">
+
+<div class="card-body">
+<h5>Simyacı</h5>
+<div class="stars">⭐⭐⭐⭐☆</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m1">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 book klasik">
+<div class="card book-card">
+<img src="images4mayıs/img2.jpg" class="card-img-top">
+<div class="card-body">
+<h5>1984</h5>
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m2">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 book modern">
+<div class="card book-card">
+<img src="images4mayıs/img3.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Küçük Prens</h5>
+<div class="stars">⭐⭐⭐⭐☆</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m3">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 book klasik">
+<div class="card book-card">
+<img src="images4mayıs/yeni2.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Suç ve Ceza</h5>
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m4">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 book modern">
+<div class="card book-card">
+<img src="images4mayıs/yeni1.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Şeker Portakalı</h5>
+<div class="stars">⭐⭐⭐⭐☆</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m5">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 book klasik">
+<div class="card book-card">
+<img src="images4mayıs/yeni3.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Hayvan Çiftliği</h5>
+<div class="stars">⭐⭐⭐⭐☆</div>
+<button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#m6">Özeti Oku</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="contact" class="container py-5 reveal">
+<h2 class="text-center">İletişim</h2>
+<form>
+<input class="form-control mb-3" placeholder="Ad Soyad">
+<input class="form-control mb-3" placeholder="E-posta">
+<textarea class="form-control mb-3" placeholder="Mesaj"></textarea>
+<button class="btn btn-dark w-100">Gönder</button>
+</form>
+</section>
+
+<footer class="text-center p-3">© 2026 Halime</footer>
+
+<!-- MODALS -->
+<div class="modal fade" id="m1"><div class="modal-dialog"><div class="modal-content p-3">Paulo Coelho'nun ünlü eseri Simyacı, Endülüslü çoban Santiago'nun hazine arayışı için İspanya'dan Mısır Piramitleri'ne yaptığı felsefi yolculuğu anlatır. Santiago, rüyasında gördüğü hazineyi bulmak için sürüsünü satıp yola çıkar, bu süreçte "Kişisel Menkıbe"sini (hayat amacını) keşfeder, aşkı tanır ve evrenin ruhuyla bütünleşerek asıl hazinenin yolculuğun kendisi olduğunu anlar.</div></div></div>
+<div class="modal fade" id="m2"><div class="modal-dialog"><div class="modal-content p-3">George Orwell'ın 1984 romanı, "Büyük Birader"in (Big Brother) her an izlediği, düşünce özgürlüğünün olmadığı totaliter Okyanusya toplumunu anlatır. Winston Smith, bu baskıcı düzene, yasak aşkı Julia ile gizli bir isyan başlatır. Ancak Parti tarafından yakalanıp ağır işkencelerle beyni yıkanarak, sistemi sevmeye zorlanır.</div></div></div>
+<div class="modal fade" id="m3"><div class="modal-dialog"><div class="modal-content p-3">Antoine de Saint-Exupéry'nin Küçük Prens'i, uçağı Sahra Çölü'ne düşen bir pilotun, B-612 asteroitinden gelen küçük bir çocukla tanışmasını anlatır. Prens, gülüne olan sevgisi ve diğer gezegenlerdeki yetişkinlerin garip dünyasını öğrenmek için çıktığı yolculukta dostluk, sevgi ve sorumluluk gibi değerleri keşfeder.</div></div></div>
+<div class="modal fade" id="m4"><div class="modal-dialog"><div class="modal-content p-3">Fyodor Dostoyevski'nin klasik eseri Suç ve Ceza, fakir bir öğrenci olan Rodion Romanoviç Raskolnikov'un topluma yük olduğunu düşündüğü tefeci bir kadını öldürmesini ve ardından yaşadığı yoğun suçluluk duygusu, psikolojik bunalım ile vicdan azabını konu alır. Raskolnikov, cinayetten sonra Sonia adında inançlı bir kadın ve vicdanının etkisiyle suçunu itiraf edip cezasını çekmek üzere Sibirya'ya gider.</div></div></div>
+<div class="modal fade" id="m5"><div class="modal-dialog"><div class="modal-content p-3">José Mauro de Vasconcelos'un Şeker Portakalı eseri, Brezilya'da yaşayan 5 yaşındaki çok zeki ancak yoksulluk ve şiddet nedeniyle hırçınlaşan Zeze'nin hüzünlü hikayesini anlatır. Dostluğu ve sevgiyi, hayali şeker portakalı fidanı Minguinho ve yaşlı dostu Portuga'da bulan Zeze, yaşadığı kayıplarla erken yaşta büyüyerek çocukluğunu yitirir.</div></div></div>
+<div class="modal fade" id="m6"><div class="modal-dialog"><div class="modal-content p-3">George Orwell'in "Hayvan Çiftliği" kitabı, insan sömürüsüne başkaldıran çiftlik hayvanlarının eşitlik vaadiyle yönetimi ele geçirmesini, ancak domuzların liderliğinde devrimin yozlaşarak eskisinden daha baskıcı bir diktatörlüğe dönüşmesini konu alan politik bir taşlamadır. Orwell, Sovyetler Birliği'ndeki Stalinist rejimi eleştirirken, devrimlerin nasıl yozlaşabileceğini ve iktidarın yozlaştırıcı etkisini çarpıcı bir şekilde anlatır.</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let count=0,target=30;
+let i=setInterval(()=>{count++;counter.innerText=count;if(count>=target)clearInterval(i)},50);
+
+function toggleDark(){document.body.classList.toggle("dark-mode");}
+
+function filterBooks(c){
+document.querySelectorAll(".book").forEach(b=>{
+b.style.display=(c==="all"||b.classList.contains(c))?"block":"none";
+});
+}
+
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+document.querySelector(".navbar").classList.toggle("shrink",window.scrollY>50);
+});
+</script>
+
+</body>
+</html>

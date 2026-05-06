@@ -1,0 +1,26 @@
+body{font-family:Poppins;background:#f5f1e6;}
+h1,h2,h5{font-family:Playfair Display;}
+
+.navbar{background:#fff;transition:.3s;}
+.navbar.shrink{padding:5px;}
+
+.card-img-top{height:300px;object-fit:cover;}
+
+.stars{color:gold;}
+
+.book-card{perspective:1000px;position:relative;transition:.3s;}
+.book-card img{transition:.6s;transform-origin:left;}
+.book-card:hover img{transform:rotateY(-20deg);}
+.book-card:hover{transform:translateY(-10px);}
+
+.book-card::before{
+content:"";position:absolute;left:0;width:10px;height:100%;background:#5e3c21;
+}
+
+.dark-mode{background:#1a1a1a;color:#fff;}
+.dark-mode .card{background:#2c2c2c;color:#fff;}
+
+.reveal{opacity:0;transform:translateY(50px);transition:.8s;}
+.reveal.active{opacity:1;transform:translateY(0);}
+
+footer{background:#2c2c2c;color:#fff;}
